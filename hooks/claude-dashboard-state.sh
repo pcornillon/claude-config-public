@@ -189,7 +189,7 @@ alert_clear() {
 # the session it is meant to observe, and this is the one part that touches the
 # network — see the header: never fail, never delay.
 alert_raise() {
-  repo_name="$(basename "$cwd")"
+  repo_name="$repo"
   if [ "$NOTIFY_DROPBOX" = "1" ]; then
     mkdir -p "$alert_dir" 2>/dev/null && \
     printf '{"host":"%s","repo":"%s","cwd":"%s","sid":"%s","at":%s,"message":"%s"}\n' \
@@ -242,6 +242,27 @@ if [ -n "$payload" ]; then
 fi
 [ -n "$cwd" ] || cwd="$PWD"
 [ -n "$sid" ] || sid="nosession-$$"
+
+# THE REPO IS THE SESSION'S PROJECT, NOT WHERE ITS SHELL HAPPENS TO BE (D100).
+# The payload's `cwd` follows every `cd` the session's Bash tool makes, so a
+# session that cd's into DOCS/<subfolder> used to file its state under
+# "<subfolder>" — a repo the panel has never heard of. Its `waiting` then
+# matched no line and the claude dot went gray during a permission prompt
+# (observed 2026-12-03 on `example-catalog`). CLAUDE_PROJECT_DIR is the
+# folder the session was started in, which is exactly what the Terminal title
+# shows and the panel keys on. Without it, walk up to the enclosing git repo:
+# pure shell, so no new dependency (D80).
+proj="$cwd"
+if [ -n "${CLAUDE_PROJECT_DIR:-}" ]; then
+  proj="${CLAUDE_PROJECT_DIR%/}"
+else
+  d="$cwd"
+  while [ -n "$d" ] && [ "$d" != "/" ]; do
+    if [ -e "$d/.git" ]; then proj="$d"; break; fi
+    d="${d%/*}"
+  done
+fi
+repo="$(basename "$proj")"
 
 # Keep the id filesystem-safe.
 sid="$(printf '%s' "$sid" | tr -c 'A-Za-z0-9._-' '_')"
@@ -339,7 +360,7 @@ fi
 printf '{"state":"%s","cwd":"%s","repo":"%s","at":%s,"term":"%s","sid":"%s","message":"%s"}\n' \
   "$(json_esc "$state")" \
   "$(json_esc "$cwd")" \
-  "$(json_esc "$(basename "$cwd")")" \
+  "$(json_esc "$repo")" \
   "$(date +%s)" \
   "$(json_esc "${TERM_PROGRAM:-unknown}")" \
   "$(json_esc "$sid")" \

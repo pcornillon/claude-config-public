@@ -65,16 +65,41 @@ if not re.search(r"\b(rm|rmdir|mv|trash)\b", cmd):
 HOME = os.path.expanduser("~")
 
 # ---- split into lines, skipping heredoc bodies (their text is data, not commands) ----
-lines, out, delim = cmd.split("\n"), [], None
+#
+# A quoted string may run over several lines — `python -c "` on one line, the code on
+# the next ones, the closing `"` last. Split blindly on newlines and the first line has
+# an unclosed quote, shlex raises, and the whole hook went quiet (fail-open, D10), so
+# the prompt showed no sentence at all. Observed 2026-12-03 in `example-catalog`:
+# a build chain with an `mv` fourth and a multi-line `python -c` last. So a line whose
+# quote is still open is joined to the lines after it until the quote closes.
+def quote_open(s):
+    try:
+        lx = shlex.shlex(s, posix=True, punctuation_chars=True)
+        lx.whitespace_split = True
+        lx.commenters = "#"
+        for _ in lx:
+            pass
+        return False
+    except ValueError:
+        return True
+
+lines, out, delim, pending = cmd.split("\n"), [], None, None
 for ln in lines:
     if delim is not None:
         if ln.strip() == delim:
             delim = None
         continue
+    ln = ln if pending is None else pending + "\n" + ln
+    if quote_open(ln):
+        pending = ln
+        continue
+    pending = None
     m = re.search(r"<<-?\s*['\"]?([A-Za-z_][A-Za-z0-9_]*)['\"]?", ln)
     if m:
         delim = m.group(1)
     out.append(ln)
+if pending is not None:
+    quiet()      # a quote that never closes: genuinely unparseable, fail open (D10)
 
 # ---- tokenize each line into steps separated by shell operators ----
 SEP = {"&&", "||", ";", "&", ";;", "(", ")", "{", "}"}
@@ -245,6 +270,7 @@ def move_sentence(opts, rest, vcwd, git=False):
 
 def display(pipe):
     txt = " | ".join(shlex.join(strip_redirects(c)) for c in pipe)
+    txt = re.sub(r"\s*\n\s*", " ⏎ ", txt)   # a multi-line string stays one list line
     return txt if len(txt) <= 80 else txt[:77] + "..."
 
 def judge(toks, vcwd, upstream):

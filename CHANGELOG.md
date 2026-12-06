@@ -3,6 +3,15 @@
 Each entry is one build of this starter. The rules it ships are shaped by numbered
 decisions upstream; these are the ones that arrived since the previous build.
 
+## 2026-12-06 15:48 UTC — source `13ca55c`
+
+No new decisions behind this build.
+
+**2 file(s) changed since the previous build**, in:
+
+- the hooks — `hooks/claude-dashboard-state.sh`, `hooks/claude-plain-permission.sh`
+- the scripts — `hooks/claude-dashboard-state.sh`, `hooks/claude-plain-permission.sh`
+
 ## 2026-11-21 20:57 UTC — source `90f2cb7`
 
 No new decisions behind this build.
