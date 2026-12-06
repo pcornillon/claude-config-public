@@ -1,6 +1,6 @@
 {
-  "source_commit": "13ca55c",
-  "built": "2026-12-06 15:48 UTC",
+  "source_commit": "499bfac",
+  "built": "2026-12-06 16:20 UTC",
   "decisions": [
     "D1",
     "D2",
@@ -97,12 +97,13 @@
     "hooks/README.md": "1e19d16b64e9de267f772c025f92978337ecdb35",
     "hooks/claude-cwd-guard.sh": "580de9f4bf371df860e505493a87a5e35adb96f9",
     "hooks/claude-prose-log.sh": "f3e43f12a23d2ea80ce2c94d3aa43047003b20bd",
-    "global/settings.json": "d0cfaa75215f344bfe587e8871bc5738a9684ea9",
+    "global/settings.json": "308f4d9a41e965d4ee70ecd1d2974a5fb09a48bf",
     "global/CLAUDE.md": "c4cddd1e41a0ec27c88c9eb41d6d383dab5c1ca7",
     "global/templates/project/STATUS.md": "39413bd6e76c9f36ec7067cda061063f465ba355",
     "global/templates/project/README.md": "71902fdc6cb50c56417bcaf93912a867d1ed570b",
     "global/templates/project/TASKS.md": "c8288f1fe72bb73d9f485284034a102974549619",
     "global/templates/project/LOG.md": "38b845284f437b6a823acf62226b0a8b30afe28a",
+    "global/templates/project/.gitignore": "00077e318090551836256af5297822da0d6a3e6b",
     "global/templates/project/CLAUDE.md": "298253f60ed5d5618f1501b3b21b97658f1090bf",
     "global/templates/project/DECISIONS.md": "35a4016a78cfe7ed943b042b8033997a39d95563",
     "global/commands/last.md": "dc516c392cfcd9472fe08b114d7e451c5947d1bb",

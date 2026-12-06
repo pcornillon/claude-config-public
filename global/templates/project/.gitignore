@@ -1,0 +1,16 @@
+.DS_Store
+.claude/settings.local.json
+
+# LaTeX build output. Names only LaTeX makes are ignored everywhere; generic ones
+# (.log, .out) only in LATEX/, so a script's own .out or .log elsewhere stays visible.
+# .bbl is NOT ignored: journals and arXiv want it with a submission.
+*.aux
+*.toc
+*.nav
+*.snm
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.blg
+LATEX/**/*.log
+LATEX/**/*.out

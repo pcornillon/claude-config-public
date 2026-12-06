@@ -3,6 +3,15 @@
 Each entry is one build of this starter. The rules it ships are shaped by numbered
 decisions upstream; these are the ones that arrived since the previous build.
 
+## 2026-12-06 16:20 UTC — source `499bfac`
+
+No new decisions behind this build.
+
+**2 file(s) changed since the previous build**, in:
+
+- the project template — `global/templates/project/.gitignore`
+- `settings.json` — `global/settings.json`
+
 ## 2026-12-06 15:48 UTC — source `13ca55c`
 
 No new decisions behind this build.
